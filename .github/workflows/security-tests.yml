@@ -1,0 +1,62 @@
+name: Security Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  security-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Start Vulnerable API
+        run: |
+          npm start &
+          sleep 3
+          curl -f http://localhost:3200/health || exit 1
+
+      - name: Run OWASP Security Tests
+        run: |
+          python3 -m pytest tests/owasp -v --tb=short --junit-xml=reports/owasp-results.xml || true
+
+      - name: Run API Security Tests
+        run: |
+          python3 -m pytest tests/api-security -v --tb=short --junit-xml=reports/api-security-results.xml || true
+
+      - name: Generate Summary
+        run: |
+          echo "## Security Test Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Tests are designed to FAIL when vulnerabilities are detected." >> $GITHUB_STEP_SUMMARY
+          echo "A failing test = vulnerability found (expected behavior)" >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Test Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-test-results
+          path: reports/
+          retention-days: 30

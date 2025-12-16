@@ -1,0 +1,21 @@
+{
+  "name": "security-testing-portfolio",
+  "version": "1.0.0",
+  "description": "Security Testing Portfolio - OWASP Top 10, API security testing, vulnerability detection",
+  "main": "api/src/index.js",
+  "scripts": {
+    "start": "node api/src/index.js",
+    "dev": "node --watch api/src/index.js",
+    "test": "python3 -m pytest tests/ -v",
+    "test:owasp": "python3 -m pytest tests/owasp -v",
+    "test:api": "python3 -m pytest tests/api-security -v"
+  },
+  "keywords": ["security", "testing", "owasp", "pentesting", "api-security", "vulnerability"],
+  "author": "Ana Flavia Roca Rojas",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "sqlite3": "^5.1.7"
+  }
+}
