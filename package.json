@@ -6,9 +6,9 @@
   "scripts": {
     "start": "node api/src/index.js",
     "dev": "node --watch api/src/index.js",
-    "test": "python3 -m pytest tests/ -v",
-    "test:owasp": "python3 -m pytest tests/owasp -v",
-    "test:api": "python3 -m pytest tests/api-security -v"
+    "test": "python3 -m pytest",
+    "test:vulnerable": "python3 -m pytest -m vulnerable",
+    "test:control": "python3 -m pytest -m control"
   },
   "keywords": ["security", "testing", "owasp", "pentesting", "api-security", "vulnerability"],
   "author": "Ana Flavia Roca Rojas",
