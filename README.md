@@ -44,7 +44,7 @@ python3 -m pytest -m vulnerable    # detections only
 python3 -m pytest -m control       # controls only
 ```
 
-JUnit XML is written to `reports/junit.xml` (gitignored). `.github/workflows/security-tests.yml` is an example CI configuration.
+JUnit XML is written to `reports/junit.xml` (gitignored). `.github/workflows/security-tests.yml` is an example CI configuration that runs the same command with no `|| true`, so a broken detection fails the build.
 
 ## Disclaimer
 
